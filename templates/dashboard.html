@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health & Fitness Tracker</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='health and fitness tracker.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <h2>HealthTrack</h2>
+
+        <nav>
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="/register">Register</a>
+            <a href="/login">Login</a>
+            <a href="/">Home</a>
+            <a href="/logout">Logout</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Stay Healthy!</p>
+            <p>Stay Fit!</p>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Track your daily health activities</p>
+            </div>
+
+            <div class="profile">
+                <span>👤</span>
+
+                <div>
+                    <strong>{{ user.name }}</strong>
+                    <small>Fitness Member</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <section class="welcome">
+
+            <div>
+                <h2>Welcome Back, {{ user.name }}!</h2>
+                <p>Let's make today a healthy day.</p>
+            </div>
+
+            <div class="welcome-icon">💚</div>
+
+        </section>
+
+
+        <!-- Dashboard Cards -->
+        <section class="cards">
+
+            <!-- Water Intake -->
+            <div class="card">
+
+                <div class="card-icon">💧</div>
+
+                <h3>Water Intake</h3>
+
+                <h2>{{ water_glasses }}/8</h2>
+
+                <p>Glasses today</p>
+
+                {% if water_glasses < 8 %}
+
+                    <form action="/add_water" method="POST">
+                        <button type="submit">Add Water</button>
+                    </form>
+
+                {% else %}
+
+                    <p>Daily water goal completed!</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- BMI Card -->
+            <div class="card">
+
+                <div class="card-icon">⚖️</div>
+
+                <h3>BMI</h3>
+
+                {% if bmi_record %}
+
+                    <h2>{{ bmi_record.bmi }}</h2>
+                    <p>{{ bmi_record.category }}</p>
+
+                {% else %}
+
+                    <h2>--</h2>
+                    <p>Calculate your BMI</p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Calories -->
+            <div class="card">
+
+                <div class="card-icon">🔥</div>
+
+                <h3>Calories</h3>
+                <h2>450</h2>
+                <p>Calories burned (sample)</p>
+
+            </div>
+
+
+            <!-- Steps -->
+            <div class="card">
+
+                <div class="card-icon">👟</div>
+
+                <h3>Steps</h3>
+                <h2>5,200</h2>
+                <p>Daily steps (sample)</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BMI Calculator -->
+        <section class="panel">
+
+            <h2>BMI Calculator</h2>
+
+            <p>Enter your height and weight to calculate your BMI.</p>
+
+            <form action="/calculate_bmi" method="POST">
+
+                <label>Height (cm)</label>
+
+                <input
+                    type="number"
+                    name="height"
+                    placeholder="Enter height in cm"
+                    min="1"
+                    max="300"
+                    step="any"
+                    required
+                >
+
+                <br><br>
+
+                <label>Weight (kg)</label>
+
+                <input
+                    type="number"
+                    name="weight"
+                    placeholder="Enter weight in kg"
+                    min="1"
+                    max="500"
+                    step="any"
+                    required
+                >
+
+                <br><br>
+
+                <button type="submit">Calculate BMI</button>
+
+            </form>
+
+
+            {% if bmi_record %}
+
+                <h3>Your Latest BMI Result</h3>
+
+                <h2>{{ bmi_record.bmi }}</h2>
+
+                <p>Category: {{ bmi_record.category }}</p>
+
+                <p>Height: {{ bmi_record.height }} cm</p>
+
+                <p>Weight: {{ bmi_record.weight }} kg</p>
+
+            {% endif %}
+
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages() %}
+
+                {% for message in messages %}
+
+                    <p>{{ message }}</p>
+
+                {% endfor %}
+
+            {% endwith %}
+
+        </section>
+
+
+        <!-- Weekly Activity and Workout -->
+        <section class="content-grid">
+
+            <div class="panel">
+
+                <h2>Weekly Activity</h2>
+                <p>Your activity this week (sample data)</p>
+
+                <div class="chart">
+
+                    <div class="bar-item">
+                        <div class="bar" style="height:50%"></div>
+                        <span>Mon</span>
+                    </div>
+
+                    <div class="bar-item">
+                        <div class="bar" style="height:70%"></div>
+                        <span>Tue</span>
+                    </div>
+
+                    <div class="bar-item">
+                        <div class="bar" style="height:40%"></div>
+                        <span>Wed</span>
+                    </div>
+
+                    <div class="bar-item">
+                        <div class="bar" style="height:90%"></div>
+                        <span>Thu</span>
+                    </div>
+
+                    <div class="bar-item">
+                        <div class="bar" style="height:60%"></div>
+                        <span>Fri</span>
+                    </div>
+
+                    <div class="bar-item">
+                        <div class="bar" style="height:80%"></div>
+                        <span>Sat</span>
+                    </div>
+
+                    <div class="bar-item">
+                        <div class="bar" style="height:45%"></div>
+                        <span>Sun</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h2>Today's Workout</h2>
+
+                <div class="workout">
+                    <span>🏃</span>
+
+                    <div>
+                        <strong>Running</strong>
+                        <small>20 Minutes</small>
+                    </div>
+                </div>
+
+
+                <div class="workout">
+                    <span>🧘</span>
+
+                    <div>
+                        <strong>Yoga</strong>
+                        <small>15 Minutes</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            Health & Fitness Tracker | Stay Healthy
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
